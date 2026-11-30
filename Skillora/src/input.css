@@ -1,0 +1,83 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins&family=Merriweather&family=Playfair+Display&display=swap");
+
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+body {
+  font-family: "Playfair Display", "Merriweather", "serif";
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 15s linear infinite;
+}
+
+#line4:hover {
+  animation-play-state: paused;
+}
+
+.anchor-hover {
+  @apply border-b border-dotted border-y-gray-300 hover:border-solid hover:border-gray-500;
+}
+
+.gradient-hover-inner {
+  @apply bg-slate-50 group-hover:bg-linear-to-br group-hover:from-red-50 group-hover:via-purple-50 group-hover:to-yellow-50;
+}
+
+
+.skill-card {
+  @apply flex flex-col items-center justify-center bg-white border border-gray-200 
+  rounded-xl min-w-24 min-h-24 md:min-w-32 md:min-h-32 
+  shadow-sm hover:shadow-md transition hover:-translate-y-1;
+}
+
+.skill-card img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scroll-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-scroll {
+  animation: scroll-left 25s linear infinite;
+}
+
+.animate-scroll-reverse {
+  animation: scroll-right 25s linear infinite;
+}
+
+/* Pause on hover */
+.animate-scroll:hover,
+.animate-scroll-reverse:hover {
+  animation-play-state: paused;
+}
+

@@ -1,0 +1,846 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Skillora</title>
+  <link rel="icon" type="image/png" href="assets/Skillora-Icon.png">
+</head>
+
+<body class="bg-slate-100 text-gray-900 overflow-x-hidden">
+  <!-- Nav Bar -->
+  <nav
+    class="text-lg font-extrabold sticky top-0 backdrop-blur bg-white/80 border-b border-gray-200 shadow-sm transition duration-300 ease-in-out p-4 flex items-center justify-between z-50">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2">
+      <img class="w-10 h-10 object-cover" src="assets/Skillora.png" alt="Logo">
+      <span class="text-lg font-extrabold">Skillora</span>
+    </a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="#" class="hover:text-red-800">Home</a>
+      <a href="#workflow" class="hover:text-red-800">Workflow</a>
+      <a href="#testimonials" class="hover:text-red-800">Testimonials</a>
+      <a href="#pricing" class="hover:text-red-800">Pricing</a>
+    </div>
+
+    <div class="hidden lg:block">
+      <button
+        class="flex items-center justify-center gap-2 border px-5 py-2 rounded-lg text-white bg-blue-600 hover:border-gray-700">
+        <i class="fa-solid fa-chalkboard"></i>
+        <span>Start Learning</span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button class="lg:hidden p-2" onclick="handleMenu()">
+      <i class="fa-solid fa-bars text-xl"></i>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu (Overlay) -->
+  <div id="nav-dialog" class="hidden fixed inset-0 bg-white z-50 p-4 lg:hidden text-lg font-extrabold">
+    <!-- Top -->
+    <div class="flex justify-between items-center border-b-2 border-gray-200 pb-4">
+      <a href="#" class="flex items-center gap-2">
+        <img class="w-10 h-10 object-cover" src="assets/Skillora.png" alt="Logo">
+        <span class="text-lg font-extrabold">Skillora</span>
+      </a>
+      <button onclick="handleMenu()">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Links -->
+    <div class="mt-8 flex flex-col gap-4 text-center">
+      <a href="#" class="py-3 rounded hover:bg-gray-100 hover:text-red-800">Home</a>
+      <a href="#workflow" class="py-3 rounded hover:bg-gray-100 hover:text-red-800">Workflow</a>
+      <a href="#testimonials" class="py-3 rounded hover:bg-gray-100 hover:text-red-800">Testimonials</a>
+      <a href="#pricing" class="py-3 rounded hover:bg-gray-100 hover:text-red-800">Pricing</a>
+    </div>
+
+    <button class="mt-6 w-full py-3 border rounded-lg flex gap-2 text-white bg-blue-600 items-center justify-center">
+      <i class="fa-solid fa-chalkboard"></i>
+      <span>Start Learning</span>
+    </button>
+  </div>
+
+  <!-- Main -->
+  <main>
+    <!-- Section -->
+    <div id="hero" class="min-h-screen bg-linear-to-b from-purple-50 via-red-50 to-transparent">
+      <!-- Hero Section -->
+      <div id="hero-container" class="max-w-4xl mx-auto px-6 pt-10 pb-32 flex flex-col items-center text-center">
+        <div
+          class="flex my-5 gap-2 border px-3 py-2 rounded-lg items-center border-yellow-300 bg-yellow-50 shadow-md transition duration-300 hover:shadow-lg hover:-translate-y-1">
+          <i class="fa-solid fa-bullseye text-red-600"></i>
+          <span class="font-medium text-yellow-700 text-sm sm:text-base">
+            Your Journey to Success Starts Here
+          </span>
+        </div>
+
+        <h1 class="font-semibold text-3xl leading-snug mt-5 sm:text-5xl sm:leading-tight">
+          Upgrade Your Skills. Unlock Your Career.
+        </h1>
+
+        <p class="text-base mt-5 text-gray-600 sm:text-xl sm:mt-8 max-w-2xl">
+          Learn in-demand skills with structured courses, expert mentorship, and real-world projects designed for
+          students and professionals.
+        </p>
+
+        <div class="flex mt-8 flex-col gap-4 w-full sm:flex-row sm:justify-center sm:w-auto sm:mt-12">
+          <button
+            class="px-6 py-3 font-semibold rounded-lg text-white bg-blue-600 hover:bg-opacity-90 w-full sm:w-auto">
+            Explore Courses
+          </button>
+
+          <button
+            class="px-6 py-3 font-semibold rounded-lg text-black bg-white border border-gray-400 hover:border-gray-800 w-full sm:w-auto">
+            Start Learning
+          </button>
+        </div>
+      </div>
+
+      <!--  Skiils -->
+      <div id="Skills" class="flex flex-col gap-10 overflow-hidden py-10">
+
+        <!-- Title -->
+        <div class="flex justify-center items-center gap-2">
+          <img class="translate-y-2" src="assets/arrow.svg" alt="">
+          <span class="text-xl md:text-2xl font-bold tracking-wide">
+            TOOLS & SKILLS YOU’LL MASTER
+          </span>
+          <img class="-scale-x-100 translate-y-2" src="assets/arrow.svg" alt="">
+        </div>
+
+        <!-- Lines -->
+        <div class="flex flex-col gap-8 overflow-hidden">
+
+          <!-- LINE 1 -->
+          <div class="overflow-hidden">
+            <div class="flex whitespace-nowrap animate-scroll gap-6">
+
+              <!-- ITEMS -->
+              <div class="flex gap-6">
+
+                <!-- CARD -->
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg">
+                  <span>HTML</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg">
+                  <span>CSS</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
+                  <span>JavaScript</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg">
+                  <span>React</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg">
+                  <span>Node.js</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg">
+                  <span>Python</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg">
+                  <span>Git</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
+                  <span>GitHub</span>
+                </div>
+
+              </div>
+
+              <!-- DUPLICATE -->
+              <div class="flex gap-6">
+                <!-- COPY SAME -->
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"><span>HTML</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"><span>CSS</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"><span>JS</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"><span>React</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"><span>Node</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"><span>Python</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"><span>Git</span></div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"><span>GitHub</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- LINE 2 -->
+          <div class="overflow-hidden">
+            <div class="flex whitespace-nowrap animate-scroll-reverse gap-6">
+
+              <div class="flex gap-6">
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg">
+                  <span>Java</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg">
+                  <span>Spring Boot</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg">
+                  <span>MySQL</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg">
+                  <span>Docker</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg">
+                  <span>Postman</span>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg">
+                  <span>Bootstrap</span>
+                </div>
+
+                <div class="skill-card">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg">
+                  <span>AWS</span>
+                </div>
+
+              </div>
+
+              <!-- DUPLICATE -->
+              <div class="flex gap-6">
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"><span>Java</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg"><span>Spring</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"><span>MySQL</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"><span>Docker</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg"><span>Postman</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"><span>Bootstrap</span>
+                </div>
+                <div class="skill-card"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"><span>AWS</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- WorkFlow -->
+      <div id="workflow">
+        <div id="workflow1 workflow" class="px-4 sm:px-6 max-w-7xl mt-10 mx-auto lg:px-8 lg:mt-24">
+          <!-- Section Title -->
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-center mb-12">
+            How it Works
+          </h2>
+          <div
+            class="rounded-xl border border-gray-200 px-6 sm:px-8 py-10 sm:py-12 flex flex-col md:flex-row items-center justify-between gap-10 bg-white/80 backdrop-blur-md shadow-lg hover:shadow-xl transition duration-300">
+            <!-- Left Part -->
+            <div class="flex flex-col gap-6 lg:w-1/2 text-center md:text-left">
+              <span class="border rounded-lg border-yellow-300 bg-yellow-50 text-yellow-800 
+                   w-fit px-3 py-1 font-medium mx-auto md:mx-0">
+                Step 1
+              </span>
+
+              <!-- Heading -->
+              <h3 class="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug">
+                Start Learning with the Right Foundation
+              </h3>
+
+              <!-- Description -->
+              <p class="text-gray-600 text-base sm:text-lg">
+                Choose your learning path and begin your journey with structured content designed to take you from
+                basics
+                to advanced — no confusion, just clear direction.
+              </p>
+
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Beginner-friendly courses
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Step-by-step guidance
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Hands-on exercises
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Industry-relevant topics
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Project-based learning
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Track your growth
+                  </span>
+                </li>
+
+              </ul>
+            </div>
+
+            <!-- Right Part -->
+            <div class="flex justify-center items-center lg:w-1/2">
+              <img class="w-full max-w-md rounded-xl border border-gray-200 shadow-md" src="assets/WF1.png"
+                alt="Learning Foundation Illustration">
+            </div>
+
+          </div>
+        </div>
+
+        <div id="workflow2" class="px-4 sm:px-6 max-w-7xl mt-10 mx-auto lg:px-8 lg:mt-10">
+          <div class="rounded-xl border border-gray-200 px-6 sm:px-8 py-10 sm:py-12 
+              flex flex-col md:flex-row items-center justify-between gap-10 
+              bg-white/80 backdrop-blur-md shadow-lg hover:shadow-xl transition duration-300">
+
+            <!-- Left Part -->
+            <div class="flex flex-col gap-6 lg:w-1/2 text-center md:text-left">
+              <span
+                class="border rounded-lg border-yellow-300 bg-yellow-50 text-yellow-800 w-fit px-3 py-1 font-medium mx-auto md:mx-0">
+                Step 2
+              </span>
+
+              <!-- Heading -->
+              <h3 class="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug">
+                Learn by Building Real-World Projects
+              </h3>
+
+              <!-- Description -->
+              <p class="text-gray-600 text-base sm:text-lg">
+                Apply what you learn through hands-on projects designed to simulate real industry challenges.
+                Gain practical experience and build a portfolio that stands out.
+              </p>
+
+              <!-- Points -->
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Hands-on practice
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Project-based learning
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Real-world case studies
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Guided coding sessions
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Build portfolio projects
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Industry-level assignments
+                  </span>
+                </li>
+
+              </ul>
+            </div>
+
+            <!-- Right Part -->
+            <div class="flex justify-center items-center lg:w-1/2">
+              <img class="w-full max-w-md rounded-xl border border-gray-200 shadow-md" src="assets/WF2.png"
+                alt="Project Learning Illustration">
+            </div>
+
+          </div>
+        </div>
+
+        <div id="workflow3" class="px-4 sm:px-6 max-w-7xl mt-10 mx-auto lg:px-8 lg:mt-10">
+
+          <div class="rounded-xl border border-gray-200 px-6 sm:px-8 py-10 sm:py-12 
+              flex flex-col md:flex-row items-center justify-between gap-10 
+              bg-white/80 backdrop-blur-md shadow-lg hover:shadow-xl transition duration-300">
+
+            <!-- Left Part -->
+            <div class="flex flex-col gap-6 lg:w-1/2 text-center md:text-left">
+
+              <!-- Step Badge -->
+              <span class="border rounded-lg border-yellow-300 bg-yellow-50 text-yellow-800 
+                   w-fit px-3 py-1 font-medium mx-auto md:mx-0">
+                Step 3
+              </span>
+
+              <!-- Heading -->
+              <h3 class="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug">
+                Get Career Ready & Achieve Your Goals
+              </h3>
+
+              <!-- Description -->
+              <p class="text-gray-600 text-base sm:text-lg">
+                Transform your skills into real opportunities with career-focused guidance, interview preparation,
+                and industry-level support to help you succeed.
+              </p>
+
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Resume & portfolio building
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Mock interviews & feedback
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Placement preparation
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Career mentorship
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Internship opportunities
+                  </span>
+                </li>
+
+                <li class="flex items-center gap-3 group md:justify-start">
+                  <i class="fa-solid fa-check text-gray-500 group-hover:text-blue-600"></i>
+                  <span class="text-gray-700 font-medium group-hover:text-blue-600">
+                    Job-ready skill training
+                  </span>
+                </li>
+
+              </ul>
+            </div>
+
+            <!-- Right Part -->
+            <div class="flex justify-center items-center lg:w-1/2">
+              <img class="w-full max-w-md rounded-xl border border-gray-200 shadow-md" src="assets/WF3.png"
+                alt="Career Growth Illustration">
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Company Features Line -->
+      <div id="features-line" class="px-4 sm:px-6 py-10 max-w-7xl mt-16 mx-auto lg:px-8 lg:mt-10">
+        <div class="relative overflow-hidden border border-gray-200 rounded-xl bg-white/80 backdrop-blur-md shadow-md">
+          <div id="line4" class="flex whitespace-nowrap animate-scroll gap-8 p-6">
+            <div class="flex gap-10">
+              <span class="text-lg sm:text-xl font-semibold">Structured Courses</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Real-world Projects</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Expert Mentorship</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Live Classes</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Practice Assignments</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Progress Tracking</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Certificates</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Mock Interviews</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Placement Support</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Community Access</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Personalized Learning</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Industry Projects</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Doubt Solving Sessions</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Skill Assessments</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Internship Guidance</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Resume Building</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Structured Courses</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Real-world Projects</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Expert Mentorship</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Live Classes</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Practice Assignments</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Progress Tracking</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Certificates</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Mock Interviews</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Placement Support</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Community Access</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Personalized Learning</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Industry Projects</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Doubt Solving Sessions</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Skill Assessments</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Internship Guidance</span>
+              <span>•</span>
+              <span class="text-lg sm:text-xl font-semibold">Resume Building</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div id="testimonials" class="px-4 sm:px-6 max-w-7xl mt-10 mx-auto lg:px-8 lg:mt-10">
+        <h2 class="text-5xl sm:font-semibold mb-4 text-center">
+          Customer Stories
+        </h2>
+        <div class="flex flex-col lg:flex-row justify-between gap-4 mt-6 lg:mt-10">
+          <div class="rounded-2xl group">
+            <div class="rounded-2xl p-6 gradient-hover-inner flex flex-col gap-6 border-2 border-gray-300">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-blue-200 flex items-center justify-center rounded-full">
+                  <i class="fa-solid fa-laptop-code text-indigo-800"></i>
+                </div>
+                <h3 class="text-2xl font-semibold">Hands-on Learning Experience</h3>
+              </div>
+              <p class="text-lg font-light">What I loved most was the practical approach.
+                Instead of just theory, I worked on real projects that helped me understand concepts deeply and
+                confidently.
+              </p>
+              <div class="flex gap-5">
+                <div class="flex">
+                  <div
+                    class="-mr-3 w-12 h-12 flex justify-center items-center rounded-full overflow-hidden border border-white">
+                    <img src="assets/TMF1.jpeg" class="min-w-16 min-h-16" alt="">
+                  </div>
+                </div>
+                <div class="flex flex-col">
+                  <h3>Karan</h3>
+                  <a href="#" class="anchor-hover w-fit text-gray-500">Web Development</a>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="rounded-2xl  group">
+            <div class="rounded-2xl p-6 gradient-hover-inner flex flex-col gap-6 border-2 border-gray-300">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-blue-200 flex items-center justify-center rounded-full">
+                  <i class="fa-solid fa-briefcase text-indigo-800"></i>
+                </div>
+                <h3 class="text-2xl font-semibold">Career-Focused <br> Guidance</h3>
+              </div>
+              <p class="text-lg font-light">The mentorship and structured roadmap made everything clear.
+                From learning basics to preparing for interviews, every step was guided perfectly.
+              <div class="flex gap-5">
+                <div class="flex">
+                  <div
+                    class="-mr-3 w-12 h-12 flex justify-center items-center rounded-full overflow-hidden border border-white">
+                    <img src="assets/TMF2.jpeg" class="min-w-16 min-h-16" alt="">
+                  </div>
+                </div>
+                <div class="flex flex-col">
+                  <h3>Rahul Sharma</h3>
+                  <a href="#" class="anchor-hover w-fit text-gray-500">Software Engineering</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="rounded-2xl group">
+            <div class="rounded-2xl p-6 gradient-hover-inner flex flex-col gap-6 border-2 border-gray-300">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-blue-200 flex items-center justify-center rounded-full">
+                  <i class="fa-solid fa-code text-indigo-800"></i>
+                </div>
+                <h3 class="text-2xl font-semibold">Real Growth & Confidence</h3>
+              </div>
+              <p class="text-lg font-light">This platform helped me build my portfolio and improve my problem-solving
+                skills.
+                I now feel confident applying for internships and jobs.
+              </p>
+              <div class="flex gap-5">
+                <div class="flex">
+                  <div
+                    class="-mr-3 w-12 h-12 flex justify-center items-center rounded-full overflow-hidden border border-white">
+                    <img src="assets/TMF3.svg" class="min-w-16 min-h-16" alt="">
+                  </div>
+                </div>
+                <div class="flex flex-col">
+                  <h3>Yukta</h3>
+                  <a href="#" class="anchor-hover w-fit text-gray-500">Aspiring Developer</a>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Plans -->
+      <div id="pricing" class="py-12 max-w-7xl mt-16 mx-auto lg:px-8 lg:mt-15 px-4 ">
+        <h2 class="text-5xl sm:font-semibold mb-4 text-center">
+          Choose the plan that fits you
+        </h2>
+        <div class="flex flex-col lg:flex-row mt-10 gap-6 lg:px-6">
+          <div class=" flex-1 rounded-xl px-8 pt-12 pb-8 flex flex-col gap-6 lg:bg-slate-50 border-2 border-gray-400">
+            <h3 class="text-4xl">Free</h3>
+            <p class="text-lg font-light">For personal use or testing your app before deploying to customers.</p>
+            <p class="text-lg font-light"><span class="text-2xl font-semibold">Free</span></p>
+            <p class="uppercase">Key Features</p>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">Access to beginner courses</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">Limited practice exercises</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">Community access</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-xmark text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">No certificates</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-xmark text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">No mentorship support</span>
+              </li>
+            </ul>
+            <button class="border px-8 py-3 text-primary rounded-lg hover:border-gray-800 font-display font-medium">
+              Get Started
+            </button>
+          </div>
+
+          <div class="flex-1 rounded-xl px-8 pt-12 pb-8 flex flex-col gap-6 border-2 border-gray-400 lg:bg-slate-50">
+            <h3 class="text-4xl">Essential</h3>
+            <p class="text-lg font-light">Structured learning with hands-on experience.</p>
+            <p class="text-lg font-light"><span class="text-2xl font-semibold">₹499</span>/month</p>
+            <p class="uppercase">Key Features</p>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800"> Full course access</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">Hands-on projects</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">Practice assignments</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-xmark text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">Limited mentorship</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-xmark text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">No placement support</span>
+              </li>
+            </ul>
+            <button class="border px-8 py-3 text-primary rounded-lg hover:border-gray-800 font-display font-medium">
+              Start Learning
+            </button>
+          </div>
+
+          <div
+            class="border-2 border-gray-400 flex-1 relative rounded-xl px-8 pt-12 pb-8 flex flex-col gap-6 lg:bg-slate-50">
+            <p
+              class="text-blue-800 text-sm bg-indigo-100 rounded-full w-fit px-4 py-2 font-display font-semibold absolute top-0 right-8 -translate-y-1/2">
+              Most Popular</p>
+            <h3 class="text-4xl">Professional</h3>
+            <p class="text-lg font-light"> Ideal for serious learners aiming for career growth and job readiness.</p>
+            <p class="text-lg font-light"><span class="text-2xl font-semibold">₹999</span>/month</p>
+            <p class="uppercase">Key Features</p>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800"> Everything in Essential</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">1:1 mentorship</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">Mock interviews</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">Resume & portfolio building</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <i class="fa-solid fa-check text-gray-500"></i>
+                <span class="text-lg font-light text-gray-800">Placement support</span>
+              </li>
+            </ul>
+            <button
+              class="px-8 py-3 text-white bg-primary rounded-lg hover:bg-opacity-90 font-display font-medium bg-blue-700">
+              Get Started
+            </button>
+          </div>
+        </div>
+      </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="w-full px-4 sm:px-6 mt-20 bg-gray-100">
+
+    <div class="max-w-7xl mx-auto rounded-xl bg-white shadow-md border border-gray-200 
+              flex flex-col lg:flex-row items-center justify-between gap-6 px-6 py-6">
+
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-3">
+        <img class="w-10 h-10" src="assets/Skillora.png" alt="Logo">
+        <span class="text-lg font-semibold">Skillora</span>
+      </a>
+
+      <!-- Social Icons -->
+      <div class="flex gap-5 text-lg">
+        <a href="#" class="text-gray-500 hover:text-blue-700 transition">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="#" class="text-gray-500 hover:text-pink-500 transition">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="#" class="text-gray-500 hover:text-black transition">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="#" class="text-gray-500 hover:text-blue-600 transition">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+      </div>
+
+      <!-- Button -->
+      <button class="px-6 py-2 rounded-lg bg-blue-600 text-white font-medium 
+                   hover:bg-blue-700 transition">
+        Contact Us
+      </button>
+
+    </div>
+
+    <!-- Sub Footer -->
+    <div class="text-center py-6 text-sm text-gray-500">
+      © 2026 Skillora. All rights reserved.
+    </div>
+
+  </footer>
+</body>2
+<script src="script.js"></script>
+
+</html>
